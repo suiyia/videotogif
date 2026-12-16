@@ -36,6 +36,37 @@ Files are read by your browser and processed on your device. They are not sent t
 
 More in the guide: [How to turn a video into a GIF](https://videotogif.net/blog/how-to-convert-video-to-gif/).
 
+## Video frame budget
+
+Choose a clip duration and compare how many frames different GIF export rates will sample.
+
+![Video frame budget cycling through three built-in examples](demo.gif)
+
+### Run it locally
+
+Download the repository, extract the files and open [index.html](index.html) in a browser. Edit the input, cycle through the examples or download your calculation as JSON. There is no install step or network request. The website link opens separately.
+
+### Worked example
+
+For a three-second clip at 12 fps the first sample is at zero and the last is at 2.917 s. The clip ends at 3 s, so it contains 36 samples. This estimate assumes constant frame spacing. An encoder may merge identical frames or adapt its output.
+
+| Input | Example |
+| --- | --- |
+| Clip length in seconds, then one or more whole frame rates | `3, 8, 12, 18` |
+
+### Use the calculation in JavaScript
+
+[calculator.js](calculator.js) is a standalone function. It returns a summary value, a caption, column labels and table rows. Invalid input throws an error.
+
+```js
+const calculate = require('./calculator.js');
+const result = calculate('3, 8, 12, 18');
+console.log(result.value);
+console.table(result.rows);
+```
+
+Run `node --test test.js` with Node.js 22 to check the examples and edge cases.
+
 ## Feedback
 
 Found a bug or have a format that won't convert? [Open an issue](../../issues) and include your browser, operating system, file format, approximate file size and the error message. Please don't attach private videos.
